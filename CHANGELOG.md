@@ -2,6 +2,9 @@
 
 Die Versionsnummern entsprechen den GitHub-Releases (Tags `vX.Y.Z`); die Einträge sind nach Release gruppiert, neueste zuerst. Offenes steht in [BACKLOG.md](BACKLOG.md).
 
+## 0.21.2 – DeviceInfo ohne Dict-Zugriff
+- **Fix: `DeviceInfo` wird nicht mehr wie ein Dictionary benutzt** (Issue #20): Home Assistant 2026.12 warnt, dass das ab 2027.12.0 nicht mehr funktioniert. Die Geräte werden jetzt in einem Schritt aufgebaut und ohne `[]`/`**` angelegt.
+
 ## 0.21.1 – Hilfe-Link der Karten
 - **Fix:** Der Hilfe-Link in der Kartenauswahl (`documentationURL` in `window.customCards`) zeigte auf die Dokumentation von Semaphore selbst und führt jetzt zu diesem Repository mit den Karten-Optionen (Hinweis des HACS-Teams im Review).
 

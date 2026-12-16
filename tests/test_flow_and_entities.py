@@ -599,3 +599,33 @@ async def test_update_variants(hass: HomeAssistant, fake, make_entry) -> None:
     await version_coordinator.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get(project_eid(hass, "update", "update")).attributes["latest_version"] is None
+
+
+async def test_device_info_is_never_used_like_a_dict(hass: HomeAssistant, fake, make_entry, monkeypatch) -> None:
+    """Home Assistant 2027.12 drops dict-style access on ``DeviceInfo`` (issue #20)."""
+    from custom_components.semaphore_ui import coordinator as coordinator_module
+
+    real = coordinator_module.DeviceInfo
+
+    class StrictDeviceInfo:
+        """Attribute-only stand-in: any ``[]``, ``keys()`` or ``**`` use raises."""
+
+        def __init__(self, **kwargs: Any) -> None:
+            self.fields = kwargs
+
+        def __getitem__(self, key: str) -> Any:
+            raise AssertionError("DeviceInfo used like a dict")
+
+        __setitem__ = __getitem__
+
+        def keys(self) -> Any:
+            raise AssertionError("DeviceInfo used like a dict")
+
+    monkeypatch.setattr(coordinator_module, "DeviceInfo", StrictDeviceInfo)
+    server, _ = fake
+    server.add_finished_task(1, "success", OK_LOG)
+    entry = await setup(hass, make_entry)
+    assert entry.state is ConfigEntryState.LOADED
+    coord = entry.runtime_data
+    assert isinstance(coord.template_device_info(1), StrictDeviceInfo)
+    assert real is not StrictDeviceInfo
