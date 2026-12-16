@@ -3,7 +3,6 @@
 Die Versionsnummern entsprechen den GitHub-Releases (Tags `vX.Y.Z`); die Einträge sind nach Release gruppiert, neueste zuerst. Offenes steht in [BACKLOG.md](BACKLOG.md).
 
 ## Nächste Version – Hostzeilen im Bericht, Blueprint: offene Updates, Läufe ohne HA_RESULT, Blueprint-Download
-- **Fix: `DeviceInfo` wird nicht mehr wie ein Dictionary benutzt** (Issue #20): Home Assistant 2026.12 warnt, dass das ab 2027.12.0 nicht mehr funktioniert. Die Geräte werden jetzt in einem Schritt aufgebaut und ohne `[]`/`**` angelegt.
 - **Blueprint: „Testläufe nur bei Handlungsbedarf melden“** (Standard aus): Ein Testlauf meldet sich dann nur, wenn danach etwas zu tun ist (offene Updates oder Neustart nötig) oder er fehlschlägt. Testläufe ohne Handlungsbedarf bleiben still; echte Läufe sind nicht betroffen.
 - **Push-Titel nach Handlungsbedarf eingefärbt**: 🟠 wenn etwas zu tun ist (offene Updates, Neustart nötig, Hinweise), 🟢 wenn nichts zu tun ist, ❌ bei Fehlern. „erfolgreich“ steht nicht mehr im Titel, nur bei Fehlschlag/Abbruch das Ergebnis. Im Text steht der Handlungsbedarf (Hostzeilen, Summe, Hinweise; bei Fehlern zuerst der Fehlergrund) ganz oben, danach Start und Parameter. Die Dauer entfällt in der Nachricht (bleibt im Bericht/Attribut `duration`).
 - **Blueprint: Schalter „Auch bei offenen Updates benachrichtigen“** (Standard aus): meldet jeden Lauf mit `updates` größer 0, unabhängig von „Wann benachrichtigen?“ – z. B. zusammen mit „Nur bei Fehlern“, damit ein reiner Neustartbedarf nicht meldet.
@@ -15,6 +14,9 @@ Die Versionsnummern entsprechen den GitHub-Releases (Tags `vX.Y.Z`); die Einträ
 - **Blueprint-Update erscheint nicht mehr bei jedem Dev-Build**: Es zählt der Inhalt der Datei, nicht nur das Release-Tag; unveränderte Blueprints gelten als aktuell.
 - **Dev-Versionen bekommen auch Dev-Blueprints**: Ist eine Dev-Version der Integration (`…-dev.N`) installiert, zählt für das Blueprint-Update das neueste Release einschließlich Vorab-Releases, bei einer stabilen Version nur das neueste stabile.
 - **Blueprint herunterladen und aktuell halten** (Gerät des Projekts): Neue Entität *Blueprint-Update* zeigt die installierte und die neueste Version und installiert per Knopf; der Knopf *Blueprint herunterladen* lädt `semaphore_task_result.yaml` aus dem neuesten Release nach `/config/blueprints/automation/19Andy89/`, lädt die Automationen neu und sichert eine abweichende alte Datei als `.yaml.bak`. Die Version steht als Kommentar in der ersten Zeile; eine von Hand importierte, inhaltsgleiche Datei gilt als aktuell. Geprüft alle 6 Stunden (folgt der Option „Auf neue Semaphore-Version prüfen“). Geschrieben wird nur nach dem Drücken, nie von selbst. 14 neue Tests.
+
+## 0.21.2 – DeviceInfo ohne Dict-Zugriff
+- **Fix: `DeviceInfo` wird nicht mehr wie ein Dictionary benutzt** (Issue #20): Home Assistant 2026.12 warnt, dass das ab 2027.12.0 nicht mehr funktioniert. Die Geräte werden jetzt in einem Schritt aufgebaut und ohne `[]`/`**` angelegt.
 
 ## 0.21.1 – Hilfe-Link der Karten
 - **Fix:** Der Hilfe-Link in der Kartenauswahl (`documentationURL` in `window.customCards`) zeigte auf die Dokumentation von Semaphore selbst und führt jetzt zu diesem Repository mit den Karten-Optionen (Hinweis des HACS-Teams im Review).
