@@ -587,6 +587,20 @@ sequence:
       message: "{{ ergebnis.text }}"
 ```
 
+## Required permissions in Semaphore
+
+The integration works with the token of a Semaphore user and has exactly that user's permissions. It is best to create a **dedicated account for Home Assistant** (not your admin/owner account) and give it the smallest project role that covers your use:
+
+| You want to … | Minimum project role |
+|---|---|
+| only see status, reports and cards | **Guest** |
+| start and stop templates | **Task Runner** |
+| switch schedules on/off, create, change, delete them | **Manager** (assumption, see below) |
+
+The integration never needs the **Owner** role. Security note: the *Task Runner* role can run tasks; up to Semaphore 2.19.16 such a user can override Ansible variables according to [CVE-2026-112305](https://hol.org/guard/security/cves/CVE-2026-112305-semaphore-ui-through-21916-rce-via-task). Only give the role to accounts you trust, keep Semaphore up to date and do not expose it directly to the internet.
+
+> The schedules row is based on the Semaphore documentation ([Team and roles](https://semaphoreui.com/docs/user-guide/team)), which does not state schedules explicitly for the built-in roles. If the account lacks a permission, Home Assistant's message names the reason.
+
 ## Options (gear icon on the entry)
 
 * Polling interval (default 30 s; automatically 5 s while a task is running)

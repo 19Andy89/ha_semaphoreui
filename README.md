@@ -586,6 +586,20 @@ sequence:
       message: "{{ ergebnis.text }}"
 ```
 
+## Benötigte Rechte in Semaphore
+
+Die Integration arbeitet mit dem Token eines Semaphore-Benutzers und hat genau dessen Rechte. Lege am besten ein **eigenes Konto für Home Assistant** an (nicht dein Admin-/Owner-Konto) und gib ihm im Projekt die kleinste Rolle, die für deinen Einsatz reicht:
+
+| Du möchtest … | Mindestrolle im Projekt |
+|---|---|
+| nur Status, Berichte und Karten sehen | **Guest** |
+| Templates starten und stoppen | **Task Runner** |
+| Zeitpläne ein-/ausschalten, anlegen, ändern, löschen | **Manager** (Annahme, siehe unten) |
+
+Die Rolle **Owner** braucht die Integration nie. Hinweis zur Sicherheit: Mit der Rolle *Task Runner* lassen sich Tasks ausführen; bis zu Version 2.19.16 von Semaphore kann ein solcher Benutzer laut [CVE-2026-112305](https://hol.org/guard/security/cves/CVE-2026-112305-semaphore-ui-through-21916-rce-via-task) Ansible-Variablen überschreiben. Gib die Rolle deshalb nur Konten, denen du vertraust, und halte Semaphore aktuell und nicht direkt aus dem Internet erreichbar.
+
+> Die Spalte für Zeitpläne beruht auf der Semaphore-Dokumentation ([Team und Rollen](https://semaphoreui.com/docs/user-guide/team)), die Zeitpläne für die eingebauten Rollen nicht ausdrücklich nennt. Fehlt dem Konto ein Recht, nennt die Meldung von Home Assistant den Grund.
+
 ## Optionen (Zahnrad am Eintrag)
 
 * Abfrage-Intervall (Standard 30 s; während ein Task läuft automatisch 5 s)

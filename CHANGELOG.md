@@ -3,6 +3,7 @@
 Die Versionsnummern entsprechen den GitHub-Releases (Tags `vX.Y.Z`); die Einträge sind nach Release gruppiert, neueste zuerst. Offenes steht in [BACKLOG.md](BACKLOG.md).
 
 ## Nächste Version – Hostzeilen im Bericht, Blueprint: offene Updates, Läufe ohne HA_RESULT, Blueprint-Download
+- **README: Abschnitt „Benötigte Rechte in Semaphore“**: Welche Projektrolle (Guest, Task Runner, Manager) für Anzeigen, Starten/Stoppen und Zeitpläne nötig ist, mit Sicherheitshinweis zu CVE-2026-112305. Die Angabe für Zeitpläne ist noch nicht live geprüft.
 - **Blueprint: „Testläufe nur bei Handlungsbedarf melden“** (Standard aus): Ein Testlauf meldet sich dann nur, wenn danach etwas zu tun ist (offene Updates oder Neustart nötig) oder er fehlschlägt. Testläufe ohne Handlungsbedarf bleiben still; echte Läufe sind nicht betroffen.
 - **Push-Titel nach Handlungsbedarf eingefärbt**: 🟠 wenn etwas zu tun ist (offene Updates, Neustart nötig, Hinweise), 🟢 wenn nichts zu tun ist, ❌ bei Fehlern. „erfolgreich“ steht nicht mehr im Titel, nur bei Fehlschlag/Abbruch das Ergebnis. Im Text steht der Handlungsbedarf (Hostzeilen, Summe, Hinweise; bei Fehlern zuerst der Fehlergrund) ganz oben, danach Start und Parameter. Die Dauer entfällt in der Nachricht (bleibt im Bericht/Attribut `duration`).
 - **Blueprint: Schalter „Auch bei offenen Updates benachrichtigen“** (Standard aus): meldet jeden Lauf mit `updates` größer 0, unabhängig von „Wann benachrichtigen?“ – z. B. zusammen mit „Nur bei Fehlern“, damit ein reiner Neustartbedarf nicht meldet.
