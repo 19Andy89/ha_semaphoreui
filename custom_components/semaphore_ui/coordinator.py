@@ -680,43 +680,47 @@ class SemaphoreCoordinator(DataUpdateCoordinator[SemaphoreData]):
             translation_domain=DOMAIN, translation_key="auth_failed"
         )
 
+    def _project_device_fields(self) -> dict[str, Any]:
+        """Constructor arguments of the project device (plain dict, no ``DeviceInfo`` item access)."""
+        return {
+            "identifiers": {(DOMAIN, self.config_entry.entry_id)},
+            "name": f"Semaphore – {self.project_name}",
+            "manufacturer": MANUFACTURER,
+            "model": MODEL_PROJECT,
+            "configuration_url": f"{self.base_url}/project/{self.project_id}",
+        }
+
     def project_device_info(self) -> DeviceInfo:
         """Device of the project."""
-        entry_id = self.config_entry.entry_id
-        return DeviceInfo(
-            identifiers={(DOMAIN, entry_id)},
-            name=f"Semaphore – {self.project_name}",
-            manufacturer=MANUFACTURER,
-            model=MODEL_PROJECT,
-            configuration_url=f"{self.base_url}/project/{self.project_id}",
-        )
+        return DeviceInfo(**self._project_device_fields())
 
     def register_project_device(self) -> None:
         """Create the project device up front (parent of all template devices)."""
         device = dr.async_get(self.hass).async_get_or_create(
             config_entry_id=self.config_entry.entry_id,
-            **self.project_device_info(),
+            **self._project_device_fields(),
         )
         self.project_device_id = device.id
 
     def template_device_info(self, template_id: int) -> DeviceInfo:
         """Device of a template (below the project device)."""
         template = (self.data.templates.get(template_id) if self.data else None) or {}
-        info = DeviceInfo(
-            identifiers={template_identifier(self.config_entry.entry_id, template_id)},
-            name=template.get("name") or f"Template {template_id}",
-            manufacturer=MANUFACTURER,
-            model=MODEL_TEMPLATE,
-            model_id=template.get("app") or "ansible",
-            configuration_url=(
+        fields: dict[str, Any] = {
+            "identifiers": {template_identifier(self.config_entry.entry_id, template_id)},
+            "name": template.get("name") or f"Template {template_id}",
+            "manufacturer": MANUFACTURER,
+            "model": MODEL_TEMPLATE,
+            "model_id": template.get("app") or "ansible",
+            "configuration_url": (
                 f"{self.base_url}/project/{self.project_id}/templates/{template_id}"
             ),
-        )
+        }
         if _HAS_VIA_DEVICE_ID and self.project_device_id:
-            info["via_device_id"] = self.project_device_id
+            fields["via_device_id"] = self.project_device_id
         elif not _HAS_VIA_DEVICE_ID:  # older Home Assistant
-            info["via_device"] = (DOMAIN, self.config_entry.entry_id)  # type: ignore[typeddict-unknown-key]
-        return info
+            fields["via_device"] = (DOMAIN, self.config_entry.entry_id)
+        # build it in one go: newer Home Assistant versions deprecate dict-style access on DeviceInfo
+        return DeviceInfo(**fields)  # type: ignore[typeddict-item]
 
     def _report(
         self,
