@@ -1,2 +1,4 @@
 # Testet gegen die jeweils aktuelle Home-Assistant-Version, die dieses Paket mitbringt.
 pytest-homeassistant-custom-component
+# habluetooth 10 entfernt recover_adapter; Pin raus, sobald das Test-Plugin angepasst ist.
+habluetooth<10
